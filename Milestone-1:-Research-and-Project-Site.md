@@ -1,6 +1,4 @@
-# Milestone 1: Research and Project Site
-
-## Our Topic
+# Our Topic
 
 Our cloud security topic is xyz
 
