@@ -1,0 +1,5 @@
+## Milestone 1 References
+* [AWS web application-related references](https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html) - to get familiar with the AWS WAF, Shield, and Firewall Manager 
+* [AWS S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/tutorials.html) - guide to using AWS S3
+* [YouTube tutorial on creating an S3 bucket](https://www.youtube.com/watch?v=mDRoyPFJvlU&t=20s) - getting started with S3
+* [YouTube tutorial on setting up an AWS firewall](https://www.youtube.com/watch?v=-n15VR9HWiI) - learning how to protect our web app using WAF
