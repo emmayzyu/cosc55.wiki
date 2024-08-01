@@ -1,1 +1,1 @@
-links to references, tutorials here
+* [AWS Services](https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html) - used to get familiar with the AWS WAF, Shield, and Firewall Manager 
