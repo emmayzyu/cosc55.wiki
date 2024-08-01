@@ -1,7 +1,7 @@
 # Our Topic
 
-Our cloud security topic is xyz
+Our cloud security topic is protecting web applications through the use of firewall and intrusion prevention.
 
 ## AWS Services
 
-AWS Services that are relevant to this project are xyz
+AWS Services that we believe are relevant to this project include AWS Web Application Firewall (WAF), AWS Shield Standard and/or Shield Advanced, and potentially Amazon S3 to store object data.
