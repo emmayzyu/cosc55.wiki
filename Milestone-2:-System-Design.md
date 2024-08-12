@@ -8,7 +8,7 @@ Our process can be divided into two phases:
 
 (insert screenshot and link to diagram here!!)
 
-# Task 2: Develop a Plan to Deploy Systems
+# Task 2: Develop a plan to deploy systems
 
 The following points outline our plan for deploying systems needed to set up our cloud environment.
 
