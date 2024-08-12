@@ -19,4 +19,4 @@ The following points outline our plan for deploying systems needed to set up our
   * When sending sensitive patient information from one department of another, we encrypt data using our own SSH keys to create a mock scenario mimicking secure practices.
 
 * Security Group configuration
- * We will edit AWS security groups (including inbound and outbound rules) when enhancing the security on our instances as needed.
+  * We will edit AWS security groups (including inbound and outbound rules) when enhancing the security on our instances as needed.
