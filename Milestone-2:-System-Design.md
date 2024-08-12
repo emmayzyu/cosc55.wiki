@@ -1,4 +1,9 @@
-Our project will involve setting up a cloud computing environment for SecureCare Clinic, a small clinical organization containing sensitive patient information.  For the purpose of this project, we will focus on five departments of SecureCare Clinic: clinical services, finance, pharmacy management, human resources and staff management, and IT and technical support.  (See diagram below for more details on each of these departments.)
+Our project will involve setting up a cloud computing environment for SecureCare Clinic, a small clinical organization containing sensitive patient information.  For the purpose of this project, we will focus on five departments of SecureCare Clinic (see diagram below for more details on each of these departments):
+1. Clinical services (administrative)
+2. Finance
+3. Pharmacy management
+4. Human resources and staff management
+5. IT and technical support.
 
 Our process can be divided into two phases:
 1. We will create a mock environment with little security and demonstrate how an adversary could obtain sensitive information from such an environment.
