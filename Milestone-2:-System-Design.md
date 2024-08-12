@@ -1,7 +1,7 @@
 Our project will involve setting up a cloud computing environment for SecureCare Clinic, a small clinical organization containing sensitive patient information.  For the purpose of this project, we will focus on five departments of SecureCare Clinic: clinical services, finance, pharmacy management, human resources and staff management, and IT and technical support.  (See diagram below for more details on each of these departments.)
 
 Our process can be divided into two phases:
-1. We will create a mock environment with little security and demonstrate how an adversary could access sensitive information with such an environment.
+1. We will create a mock environment with little security and demonstrate how an adversary could obtain sensitive information from such an environment.
 2. We will enhance security using methods we have learned in class and create a secure website for SecureCare Clinic that can ensure patients' privacy.
 
 # Task 1: Create a diagram for the proposed test environment
@@ -21,3 +21,5 @@ The following points outline our plan for deploying systems needed to set up our
 
 * Security Group configuration
   * We will edit AWS security groups (including inbound and outbound rules) when enhancing the security on our instances as needed.
+
+* (is there anything else we need?)
