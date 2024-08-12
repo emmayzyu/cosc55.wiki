@@ -1,4 +1,4 @@
-Our project will involve creating a cloud computing environment for SecureCare Clinic, a small clinic organization containing sensitive patient information.  For the purpose of this project, we will focus on five departments of SecureCare Clinic: clinical services, finance, pharmacy management, human resources and staff management, and IT and technical support.  (See diagram below for more details on each of these departments.)
+Our project will involve setting up a cloud computing environment for SecureCare Clinic, a small clinical organization containing sensitive patient information.  For the purpose of this project, we will focus on five departments of SecureCare Clinic: clinical services, finance, pharmacy management, human resources and staff management, and IT and technical support.  (See diagram below for more details on each of these departments.)
 
 Our process can be divided into two phases:
 1. We will create a mock environment with little security and demonstrate how an adversary could access sensitive information with such an environment.
@@ -6,14 +6,15 @@ Our process can be divided into two phases:
 
 # Task 1: Create a diagram for the proposed test environment
 
-will need a screenshot and link to our diagram
+(insert screenshot and link to diagram here!!)
 
 # Task 2: Develop a Plan to Deploy Systems
 
 The following points outline our plan for deploying systems needed to set up our cloud environment.
 
 * Amazon VPC
-  * VPC subnets will be used to represent each of our five departments.
+  * This virtual network will allow us to host all of our information in one place.
+  * VPC subnets will be used to represent each of our five departments, allowing departments to interact and exchange private information securely.
 
 * AWS SSH Keys
   * When sending sensitive patient information from one department of another, we encrypt data using our own SSH keys to create a mock scenario mimicking secure practices.
