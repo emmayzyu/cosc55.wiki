@@ -7,6 +7,8 @@ Our process can be divided into two phases:
 # Task 1: Create a diagram for the proposed test environment
 
 (insert screenshot and link to diagram here!!)
+<img width="985" alt="Screenshot 2024-08-11 at 9 29 58 PM" src="https://github.com/user-attachments/assets/d935cb6f-65b0-477e-8f23-fa9c0478f605">
+
 
 # Task 2: Develop a plan to deploy systems
 
@@ -22,4 +24,4 @@ The following points outline our plan for deploying systems needed to set up our
 * Security Group configuration
   * We will edit AWS security groups (including inbound and outbound rules) when enhancing the security on our instances as needed.
 
-* (is there anything else we need?)
+# (is there anything else we need?)
