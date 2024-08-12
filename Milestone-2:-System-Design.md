@@ -1,4 +1,6 @@
-Our project will involve creating a cloud computing environment for SecureCare Clinic, a small clinic organization containing sensitive patient information.  For this project, we will focus on five departments of SecureCare Clinic: clinical services, finance, pharmacy management, human resources and staff management, and IT and technical support.
+Our project will involve creating a cloud computing environment for SecureCare Clinic, a small clinic organization containing sensitive patient information.  For the purpose of this project, we will focus on five departments of SecureCare Clinic: clinical services, finance, pharmacy management, human resources and staff management, and IT and technical support.
+
+Our process can be divided into two phases.  First, we will create a mock environment with little security and demonstrate how an adversary could access sensitive information with such an environment.  Second, we will enhance security and create a secure website for SecureCare Clinic that can ensure patients' privacy.
 
 # Task 1: Create a diagram for the proposed test environment
 
