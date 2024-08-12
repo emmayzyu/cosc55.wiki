@@ -3,7 +3,7 @@ Our project will involve setting up a cloud computing environment for SecureCare
 2. Finance
 3. Pharmacy management
 4. Human resources and staff management
-5. IT and technical support.
+5. IT and technical support
 
 Our process can be divided into two phases:
 1. We will create a mock environment with little security and demonstrate how an adversary could obtain sensitive information from such an environment.
