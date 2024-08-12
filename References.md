@@ -3,3 +3,6 @@
 * [AWS S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/tutorials.html) - guide to using AWS S3
 * [YouTube tutorial on creating an S3 bucket](https://www.youtube.com/watch?v=mDRoyPFJvlU&t=20s) - getting started with S3
 * [YouTube tutorial on setting up an AWS firewall](https://www.youtube.com/watch?v=-n15VR9HWiI) - learning how to protect our web app using WAF
+
+## Milestone 2 References
+* [AWS Virtual Private Cloud](https://docs.aws.amazon.com/toolkit-for-visual-studio/latest/user-guide/vpc-tkv.html) - using VPC to set up our cloud environment network, with VPC subnets representing each department
