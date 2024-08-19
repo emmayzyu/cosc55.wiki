@@ -9,3 +9,4 @@
 
 ## Milestone 3 References
 * [Understanding Gateway Endpoints](https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html) - trying to troubleshoot S3 bucket creation with VPC subnets
+* [Granting EC2 Instance Access to S3 Bucket](https://repost.aws/knowledge-center/ec2-instance-access-s3-bucket) - trying to connect our instances (departments) with buckets
