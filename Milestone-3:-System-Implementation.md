@@ -1,4 +1,4 @@
-# Task 1: Deploy a functional cloud environment for your example organization
+# Task 1: Deploying a functional cloud environment for SecureCare
 
 ## Setting up the environment in AWS
 
@@ -64,7 +64,7 @@ Next, we navigated to the EC2 console > [our Clinical Services instance] > Actio
 We are currently troubleshooting issues with verifying access to our S3 bucket, but we are meeting with the professor to remedy this.  Regardless, we have deployed our general environment and will verify systems are running in Task 2.
 
 
-# Task 2: Test the Functionality of your Test Environment
+# Task 2: Test the functionality of our test environment
 ## Our big learning moment
 When trying to access our Clinical Services EC2 instance’s IP address, we ran into issues getting a public IP address because we placed the instance in a private subnet.  To troubleshoot, we tried creating a public subnet instead, revisiting our earlier processes in this milestone.  We then created a Clinical Services EC2 instance to connect to that public subnet.  We learned that when assigning the VPC subnet to the instance, we needed to click “enable auto-assign public IP address” to get an IP address that we could ssh into.
 
