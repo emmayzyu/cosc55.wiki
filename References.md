@@ -6,3 +6,6 @@
 
 ## Milestone 2 References
 * [AWS Virtual Private Cloud](https://docs.aws.amazon.com/toolkit-for-visual-studio/latest/user-guide/vpc-tkv.html) - using VPC to set up our cloud environment network, with VPC subnets representing each department
+
+## Milestone 3 References
+* [Understanding Gateway Endpoints](https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html) - trying to troubleshoot S3 bucket creation with VPC subnets
