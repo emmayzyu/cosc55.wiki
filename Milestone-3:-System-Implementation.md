@@ -1,6 +1,7 @@
 # Task 1: Deploying a functional cloud environment for SecureCare
 
-## Setting up the environment in AWS
+## Day 1
+### Setting up the environment in AWS
 
 First, we selected “Creating the VPC plus other VPC resources.”
 
@@ -24,6 +25,7 @@ When you’re done, it should look something like this! :)
 
 <img width="400" alt="Screenshot 2024-08-18 at 10 49 51 PM" src="https://github.com/user-attachments/assets/36ee4d51-7210-450a-b333-e47953b72fd6">
 
+## Day 2
 
 Next, we are going to create a S3 bucket to hold data for Clinical Serves.
 
@@ -65,7 +67,8 @@ We are currently troubleshooting issues with verifying access to our S3 bucket, 
 
 
 # Task 2: Test the functionality of our test environment
-## Our big learning moment
+## Day 2
+### Our big learning moment
 When trying to access our Clinical Services EC2 instance’s IP address, we ran into issues getting a public IP address because we placed the instance in a private subnet.  To troubleshoot, we tried creating a public subnet instead, revisiting our earlier processes in this milestone.  We then created a Clinical Services EC2 instance to connect to that public subnet.  We learned that when assigning the VPC subnet to the instance, we needed to click “enable auto-assign public IP address” to get an IP address that we could ssh into.
 
 Unfortunately :( we faced more issues when trying to ssh into our new public IP address . . . so we are also meeting with the professor to troubleshoot this.  Once we solve this problem, our next steps are to implement our learned changes to our other departments so that we are able to access them, create web pages for our respective departments, and verify that apache will run smoothly.
