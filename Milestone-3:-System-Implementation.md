@@ -76,7 +76,7 @@ After our conversation with our professor, we learned we can create a jump box o
 
 We also learned a little bit more about our S3 buckets.  To solve our previous issue, we could use bucket policies S3 Access Control Lists (ACLs) to restrict access to a bucket based on its source IP address.
 
-We realized that we are now at the point to implement Task 2.  To wrap up our milestone 3, we plan to create a jump box so that we can access all instances.  To test the functionality of our environment, we will then use this jump box to ssh into our instances/departments.  For our S3 buckets, we plan to start with publicly accessible S3 buckets that our instances can access with a simple connection.  Then, we will use curl commands to curl to the URL of the S3 bucket and test its functionality from an instance.
+We realized that we are now at the point to implement Task 2.  To wrap up our milestone 3, we plan to create a jump box so that we can access all instances.  To test the functionality of our environment, we will then use this jump box to ssh into our instances/departments.  For our S3 buckets, we plan to start with publicly accessible S3 buckets for this milestone but will enhance security for milestone 4.
 
 # Task 2: Test the functionality of our test environment
 ## Day 3
@@ -84,7 +84,8 @@ We realized that we are now at the point to implement Task 2.  To wrap up our mi
 Following the plan above, we first made our jump box by changing our public subnet from yesterday (used to test if our issues were due to a public vs. private subnet) to our public jump box.
 
 ### Another big learning moment: solving our SSH issue
-We realized … we had still needed to update our permissions with our new keys with the following command
+We realized … we had still needed to update our permissions with our new keys with the following command:
+
 `chmod 400 /path_if_needed/your_file.pem`
 
 After updating permissions, we were able to successfully ssh into our test instance.
@@ -136,4 +137,4 @@ Testing HR/Staff Management EC2 instance:
 
 <img width="400" alt="Screenshot 2024-08-20 at 9 28 24 PM" src="https://github.com/user-attachments/assets/60f09bc0-5b0d-45ef-afeb-570ff271a414">
 
-### Testing our S3 bucket
+Thus, we were able to successfully test our environment!
