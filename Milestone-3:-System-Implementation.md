@@ -65,10 +65,62 @@ Next, we navigated to the EC2 console > [our Clinical Services instance] > Actio
 
 We are currently troubleshooting issues with verifying access to our S3 bucket, but we are meeting with the professor to remedy this.  Regardless, we have deployed our general environment and will verify systems are running in Task 2.
 
-
-# Task 2: Test the functionality of our test environment
-## Day 2
 ### Our big learning moment
 When trying to access our Clinical Services EC2 instance’s IP address, we ran into issues getting a public IP address because we placed the instance in a private subnet.  To troubleshoot, we tried creating a public subnet instead, revisiting our earlier processes in this milestone.  We then created a Clinical Services EC2 instance to connect to that public subnet.  We learned that when assigning the VPC subnet to the instance, we needed to click “enable auto-assign public IP address” to get an IP address that we could ssh into.
 
 Unfortunately :( we faced more issues when trying to ssh into our new public IP address . . . so we are also meeting with the professor to troubleshoot this.  Once we solve this problem, our next steps are to implement our learned changes to our other departments so that we are able to access them, create web pages for our respective departments, and verify that apache will run smoothly.
+
+## Day 3
+
+After our conversation with our professor, we learned we can create a jump box or bastion host via a public subnet that could ssh into, from which we could ssh into our private subnets with private IP addresses.  For milestone 4, we plan to tighten up security to only allow SSH from the private IP address of the jump box, such that only way someone can SSH into the server is by connecting to the jump box to access the other servers.
+
+We also learned a little bit more about our S3 buckets.  To solve our previous issue, we could use bucket policies S3 Access Control Lists (ACLs) to restrict access to a bucket based on its source IP address.
+
+We realized that we are now at the point to implement Task 2.  To wrap up our milestone 3, we plan to create a jump box so that we can access all instances.  To test the functionality of our environment, we will then use this jump box to ssh into our instances/departments.  For our S3 buckets, we plan to start with publicly accessible S3 buckets that our instances can access with a simple connection.  Then, we will use curl commands to curl to the URL of the S3 bucket and test its functionality from an instance.
+
+# Task 2: Test the functionality of our test environment
+## Day 3
+
+Following the plan above, we first made our jump box by changing our public subnet from yesterday (used to test if our issues were due to a public vs. private subnet) to our public jump box.
+
+### Another big learning moment: solving our SSH issue
+We realized … we had still needed to update our permissions with our new keys with the following command
+`chmod 400 /path_if_needed/your_file.pem`
+
+After updating permissions, we were able to successfully ssh into our test instance.
+
+<img width="400" alt="Screenshot 2024-08-20 at 9 21 29 PM" src="https://github.com/user-attachments/assets/5e1875c4-b0b0-417a-b81a-98bc779dfe40">
+
+
+However, we still ran into issues when trying to ssh into our jump box, leading us to route to an internet gateway to try to fix this.
+
+<img width="400" alt="Screenshot 2024-08-20 at 9 22 11 PM" src="https://github.com/user-attachments/assets/d4742151-d889-486d-b72b-4f644fbe206d">
+
+We then attached the internet gateway to the jump box subnet, by adding a route with a destination of 0.0.0.0/0 and a target of the internet gateway ID
+
+<img width="400" alt="Screenshot 2024-08-20 at 9 22 30 PM" src="https://github.com/user-attachments/assets/48d34b23-86ce-4266-a78e-b93035fddf27">
+
+It worked!!
+<img width="400" alt="Screenshot 2024-08-20 at 9 23 12 PM" src="https://github.com/user-attachments/assets/dab0a22a-67a0-4c0b-a564-caf214ca4a26">
+
+Now we have SSHed into our jump box.  Our next steps were to SSH into our instances/departments in our private subnets while in this jump box.
+
+First, we tested this with our Clinical Services instance, using its private IP address, but permissions were denied.  So next, we tried it with another key to see if there was some conflict with our jump box key and Clinical Services key being the same, still with no luck.
+
+<img width="400" alt="Screenshot 2024-08-20 at 9 23 47 PM" src="https://github.com/user-attachments/assets/546005c6-ee6c-453c-93fd-fb9de0cf6c36">
+
+We then had to figure out how to access an instance in a private subnet via our Jumpbox. We could copy the keys over to the jumpbox or [use ssh-agent](https://www.ssh.com/academy/ssh/agent), which is a helper program that keeps track of keys.
+
+We decided to use ssh-agent to keep track of keys, and it worked!
+
+Testing Clinical EC2 instance:
+
+<img width="400" alt="Screenshot 2024-08-20 at 9 25 04 PM" src="https://github.com/user-attachments/assets/75fc6e0d-cf06-41d7-a7dd-b3d39aeb777a">
+
+Testing IT/Tech Support EC2 instance:
+
+<img width="400" alt="Screenshot 2024-08-20 at 9 25 35 PM" src="https://github.com/user-attachments/assets/d2dca67b-f6a1-4aea-af5c-8311ba32bdc9">
+
+Testing Finance EC2 instance:
+
+<img width="400" alt="Screenshot 2024-08-20 at 9 25 53 PM" src="https://github.com/user-attachments/assets/83baab7b-2aa8-4656-b930-9e08d0a88d0e">
