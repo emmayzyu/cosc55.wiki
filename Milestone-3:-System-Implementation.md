@@ -101,6 +101,7 @@ We then attached the internet gateway to the jump box subnet, by adding a route 
 <img width="400" alt="Screenshot 2024-08-20 at 9 22 30 PM" src="https://github.com/user-attachments/assets/48d34b23-86ce-4266-a78e-b93035fddf27">
 
 It worked!!
+
 <img width="400" alt="Screenshot 2024-08-20 at 9 23 12 PM" src="https://github.com/user-attachments/assets/dab0a22a-67a0-4c0b-a564-caf214ca4a26">
 
 Now we have SSHed into our jump box.  Our next steps were to SSH into our instances/departments in our private subnets while in this jump box.
@@ -111,7 +112,9 @@ First, we tested this with our Clinical Services instance, using its private IP 
 
 We then had to figure out how to access an instance in a private subnet via our Jumpbox. We could copy the keys over to the jumpbox or [use ssh-agent](https://www.ssh.com/academy/ssh/agent), which is a helper program that keeps track of keys.
 
-We decided to use ssh-agent to keep track of keys, and it worked!
+We decided to use ssh-agent to keep track of keys, and it worked!  Below are screenshots from our testing (with each instance having its own key).
+
+### Testing our instances in the jump box
 
 Testing Clinical EC2 instance:
 
@@ -124,3 +127,13 @@ Testing IT/Tech Support EC2 instance:
 Testing Finance EC2 instance:
 
 <img width="400" alt="Screenshot 2024-08-20 at 9 25 53 PM" src="https://github.com/user-attachments/assets/83baab7b-2aa8-4656-b930-9e08d0a88d0e">
+
+Testing Pharmacy Management EC2 instance:
+
+<img width="400" alt="Screenshot 2024-08-20 at 9 26 40 PM" src="https://github.com/user-attachments/assets/16a63925-6d8b-4cb3-bf8d-e3f41ed6e210">
+
+Testing HR/Staff Management EC2 instance:
+
+<img width="400" alt="Screenshot 2024-08-20 at 9 28 24 PM" src="https://github.com/user-attachments/assets/60f09bc0-5b0d-45ef-afeb-570ff271a414">
+
+### Testing our S3 bucket
