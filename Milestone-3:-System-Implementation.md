@@ -137,4 +137,9 @@ Testing HR/Staff Management EC2 instance:
 
 <img width="400" alt="Screenshot 2024-08-20 at 9 28 24 PM" src="https://github.com/user-attachments/assets/60f09bc0-5b0d-45ef-afeb-570ff271a414">
 
+## Testing our S3 buckets
+We then SSHed into our Clinical Services instance.  We ran into some troubleshooting involving disabling "block all public access" and editing our bucket policy to allow for access to bucket contents.  Finally, we were able to run `curl -I [URL of bucket item]` inside our instance and receive a response packet with status code 200, indicating that we were able to successfully access our item!
+
+<img width="400" alt="Screenshot 2024-08-20 at 10 31 52 PM" src="https://github.com/user-attachments/assets/504514cb-e146-4fc2-8647-4ea30203e84d">
+
 Thus, we were able to successfully test our environment!
