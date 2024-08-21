@@ -11,3 +11,4 @@
 * [Understanding Gateway Endpoints](https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html) - trying to troubleshoot S3 bucket creation with VPC subnets
 * [Granting EC2 Instance Access to S3 Bucket](https://repost.aws/knowledge-center/ec2-instance-access-s3-bucket) - trying to connect our instances (departments) with buckets
 * [Setting up a Bastion Host/Jump Box](https://dev.to/aws-builders/aws-bastion-host-jump-box-5h87) - creating a jump box to create a "connected" environment with our private subnet and their respective instances
+* [Understanding SSH-Agent](https://www.ssh.com/academy/ssh/agent) - used to help us ssh into our instances
