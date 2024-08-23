@@ -12,3 +12,7 @@
 * [Granting EC2 Instance Access to S3 Bucket](https://repost.aws/knowledge-center/ec2-instance-access-s3-bucket) - trying to connect our instances (departments) with buckets
 * [Setting up a Bastion Host/Jump Box](https://dev.to/aws-builders/aws-bastion-host-jump-box-5h87) - creating a jump box to create a "connected" environment with our private subnet and their respective instances
 * [Understanding SSH-Agent](https://www.ssh.com/academy/ssh/agent) - used to help us ssh into our instances
+
+## Milestone 4 References
+* [Editing Bucket Policies](https://docs.aws.amazon.com/AmazonS3/latest/userguide/S3OutpostsBucketPolicyEdit.html) - used to look into how we can utilize bucket policies to restrict S3 bucket access per instance (applicable to our second implemented security control)
+* [Private IP Addresses](https://repost.aws/questions/QUWvNXU2CpS6q88c8H2SiYAA/private-ip-address-change-effect-s) - used to confirm that private IP addresses do not change
