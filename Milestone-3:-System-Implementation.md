@@ -72,7 +72,7 @@ Unfortunately :( we faced more issues when trying to ssh into our new public IP 
 
 ## Day 3
 
-After our conversation with our professor, we learned we can create a jump box or bastion host via a public subnet that could ssh into, from which we could ssh into our private subnets with private IP addresses.  For milestone 4, we plan to tighten up security to only allow SSH from the private IP address of the jump box, such that only way someone can SSH into the server is by connecting to the jump box to access the other servers.
+After our conversation with our professor, we learned we can create a jump box or bastion host via a public subnet that we could ssh into, from which we could ssh into our private subnets with private IP addresses.  For milestone 4, we plan to tighten up security to only allow SSH from the private IP address of the jump box, such that only way someone can SSH into the server is by connecting to the jump box to access the other servers.
 
 We also learned a little bit more about our S3 buckets.  To solve our previous issue, we could use bucket policies S3 Access Control Lists (ACLs) to restrict access to a bucket based on its source IP address.
 
