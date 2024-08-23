@@ -5,7 +5,7 @@ Our S3 buckets from Milestone 3, which hold sensitive information in our SecureC
 ## An overview of security solution
 Our plan is to implement 3 security controls to our SecureCare environment.  Our security solution utilizes security groups, bucket policies, and SSE-KMS for bucket encryption to ensure that only respective instances (departments) can access the information, and only through our jump box.
 
-## Implementing our plan
+## Implementing our solution
 ### Security groups to our jump box
 
 First we began by renamed security groups to try to make it easier when assigning them later on, although AWS kept the default security group name and ID.  Next, we began looking into how we can use instances to assign inbound rules, rather than specific IP addresses, to make it easier for us as we work and have to stop and restart AWS.  We saw that this is possible, and we can assign security group IDs from their respective instances.
