@@ -16,3 +16,4 @@
 ## Milestone 4 References
 * [Editing Bucket Policies](https://docs.aws.amazon.com/AmazonS3/latest/userguide/S3OutpostsBucketPolicyEdit.html) - used to look into how we can utilize bucket policies to restrict S3 bucket access per instance (applicable to our second implemented security control)
 * [Private IP Addresses](https://repost.aws/questions/QUWvNXU2CpS6q88c8H2SiYAA/private-ip-address-change-effect-s) - used to confirm that private IP addresses do not change
+* [Limiting access using bucket policies and IP addresses](https://repost.aws/knowledge-center/block-s3-traffic-vpc-ip) - used to look into how we could potentially use private IP addresses and bucket policies to give limited access to our S3 buckets
