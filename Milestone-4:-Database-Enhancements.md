@@ -107,8 +107,12 @@ After editing the bucket policy, we sshed into our instance and tried to access 
 # (we are still trying to figure out what to do next to enhance this security control)
 # (purpose of this security control is to enhance security for data at rest, other possible solutions with what we know from class?)
 
+We were really stuck trying to figure out how to enhance this security control, as we were facing issues from each of our approaches.  After troubleshooting for a considerable amount of time, we reached out to the professor again.  We understood that the purpose of this security control was to enhance security for data at rest, and we were wondering if there were other possible solutions given what we knew from class.  In the meantime, we moved on to implementing our third security control.
 
 ### SSE-KMS bucket encryption
+This step of our implementation was something similar to what we did in our class lab in Module 8-2 covering S3 encryption.
+
+
 (used to encrypt bucket content, applicable to scenarios when departments are sending each other information, enhancing security for data in transit)
 
 
