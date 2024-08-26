@@ -1,4 +1,4 @@
-# Task 1: Cloud security solutions
+# Cloud security solutions
 ## Statement of security issues we address
 Our S3 buckets from Milestone 3, which hold sensitive information in our SecureCare Clinic scenario, are accessible by anyone.  We need to enhance security to ensure that only the appropriate departments are able to access the information, and only the information that they need.
 
@@ -40,7 +40,7 @@ Next, we included the inbound rule again only allowing access from our jump box 
 
 Therefore, we can safely say that our new security group implementation tightened up our security such that an adversary could not access our instances with their own jump box in our public VPC subnet.  Thus, we have completed our first security control.
 
-### Bucket policies
+### Bucket policies, IAM roles, VPC endpoints
 
 Next, we looked into bucket policies to see how to restrict access to a bucket by subnets (each department has its own subnet with the exception of our combined subnet of finance and HR departments — we allow these the same access to information for simplicity reasons).
 
@@ -104,17 +104,57 @@ After editing the bucket policy, we sshed into our instance and tried to access 
 
 <img width="400" alt="Screenshot 2024-08-25 at 10 43 39 PM" src="https://github.com/user-attachments/assets/9fb4be80-d544-48e6-b31f-b5f41c1db36a">
 
-# (we are still trying to figure out what to do next to enhance this security control)
-# (purpose of this security control is to enhance security for data at rest, other possible solutions with what we know from class?)
+We were really stuck trying to figure out how to enhance this security control, as we were facing issues from each of our approaches.  After troubleshooting for a considerable amount of time, we reached out to the professor again.  We understood that the purpose of this security control was to enhance security for data at rest, and we were brainstorming if there were other possible solutions.
 
-We were really stuck trying to figure out how to enhance this security control, as we were facing issues from each of our approaches.  After troubleshooting for a considerable amount of time, we reached out to the professor again.  We understood that the purpose of this security control was to enhance security for data at rest, and we were wondering if there were other possible solutions given what we knew from class.  In the meantime, we moved on to implementing our third security control.
+Before trying something completely different and potentially messing up, we started a new day by reviewing what we had made the previous day..  After looking through several AWS consoles, we found another VPC endpoint that had already been created a couple of weeks ago.  This VPCE was already connected to our subnets, so we used that VPCE ID instead in our bucket policy, as detailed in our screenshots below.
+
+Throughout this process, we have been utilizing our AWS route map to see the connections and interactions in our environment, as seen below.
+
+<img width="400" alt="Screenshot 2024-08-26 at 6 55 45 PM" src="https://github.com/user-attachments/assets/8e05d4cc-50cb-4133-8ea3-fa4cb0aea3c6">
+
+Below is a screenshot of our VPCE policy allowing custom access to our S3 bucket (previously created one).
+
+<img width="400" alt="Screenshot 2024-08-26 at 6 56 03 PM" src="https://github.com/user-attachments/assets/8cfd8b29-bbf8-49b4-8fe6-a29eb4974bba">
+
+Below is a screenshot of our updated bucket policy with the updated VPCE ID.
+
+<img width="300" alt="Screenshot 2024-08-26 at 6 56 17 PM" src="https://github.com/user-attachments/assets/4ae41ed6-11a1-492a-9f13-9535ce3ce056">
+
+We SSHed into the clinical services instance, and it worked!
+
+<img width="400" alt="Screenshot 2024-08-26 at 6 56 37 PM" src="https://github.com/user-attachments/assets/2ba1846f-85d1-49be-82f5-6cfa6e76a2a3">
+
+While this VPCE is connected to all of our subnets, we predict that our IAM role restricts access to the specific instance/department.  To test this, we SSHed into the finance instance, and it was forbidden, as predicted! :) This indicates that we were successful in limiting S3 bucket access to only the clinical services instance.
+
+<img width="400" alt="Screenshot 2024-08-26 at 6 56 54 PM" src="https://github.com/user-attachments/assets/e965b5aa-2084-421b-8bcf-39d21fe3500a">
+
+Now that we confirmed access to the bucket, we tested if we could actually view the contents, as this would be relevant for our third and final security control.  We put `vi SecureCare.txt` into our command line and were able to successfully view our file in the bucket!
+
+<img width="400" alt="Screenshot 2024-08-26 at 6 57 31 PM" src="https://github.com/user-attachments/assets/b5d624f5-ce30-4620-986a-4d2f65f69807">
 
 ### SSE-KMS bucket encryption
-This step of our implementation was something similar to what we did in our class lab in Module 8-2 covering S3 encryption.
+This step of our implementation was something similar to what we did in our class lab in Module 8-2 covering S3 encryption.  Our plan was to encrypt bucket content and enhance security for data in transit, applicable to scenarios in our example organization when departments are sending each other sensitive information.
 
+Because we already have a bucket, we started by navigating to the AWS Key Management Service (KMS) and creating a symmetric key.  After creating an alias for our key, we selected our IAM user “arshi_emma_55” and IAM role “ae-clinical-services” for the “Key Administrators” and “Key Usage Permissions,” and successfully created our KMS key.
 
-(used to encrypt bucket content, applicable to scenarios when departments are sending each other information, enhancing security for data in transit)
+<img width="400" alt="Screenshot 2024-08-26 at 6 58 34 PM" src="https://github.com/user-attachments/assets/8a903e33-6352-4aa8-b911-38879dab7fb8">
 
+Next, we created a new file in the S3 bucket to then encrypt with our AWS KMS key.  When adding server-side encryption, we selected to override bucket settings for default encryption and connected our KMS key.
 
-# Task 2: Project Site Finalization
-## almost done
+Screenshot when adding encryption to our file:
+
+<img width="300" alt="Screenshot 2024-08-26 at 6 58 54 PM" src="https://github.com/user-attachments/assets/0696d002-8dab-4a28-9dd5-c26c62c1c72e">
+
+Screenshot of our settings after adding the new file with key to our bucket:
+
+<img width="400" alt="Screenshot 2024-08-26 at 6 59 14 PM" src="https://github.com/user-attachments/assets/1fa3f317-ad3b-439e-9bb6-9bc47ee461f4">
+
+When curling into the file, we saw that we still had access, with notes of our SSE KMS key, indicating that our implementation was successful.
+
+<img width="400" alt="Screenshot 2024-08-26 at 6 59 45 PM" src="https://github.com/user-attachments/assets/4d8e9167-3b8b-477c-853e-692ed1d5983e">
+
+When trying to view the text using `vi [link to file]`, we got the following message, indicating that specific authorization was required to view the contents, so the message was not able to be viewed, and we successfully encrypted the file.
+
+<img width="400" alt="Screenshot 2024-08-26 at 7 00 14 PM" src="https://github.com/user-attachments/assets/2895d2f2-10f8-4de6-bef1-d2067a7f8a47">
+
+Thus, we have incorporated our three security controls, utilizing security groups, bucket policies, IAM roles, and VPC endpoints, into our environment.
