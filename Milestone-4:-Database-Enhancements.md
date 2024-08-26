@@ -40,9 +40,77 @@ Next, we included the inbound rule again only allowing access from our jump box 
 
 Therefore, we can safely say that our new security group implementation tightened up our security such that an adversary could not access our instances with their own jump box in our public VPC subnet.  Thus, we have completed our first security control.
 
-### Bucket policies/ACLs/IAM roles
+### Bucket policies
+
+Next, we looked into bucket policies to see how to restrict access to a bucket by subnets (each department has its own subnet with the exception of our combined subnet of finance and HR departments — we allow these the same access to information for simplicity reasons).
+
+#### Trying with private IP addresses
+
+First, we thought that we could look into using VPC subnets to restrict bucket policy, but we could not find a straightforward work-around for that.  However, we decided an easier way would be to utilize the private IP address of each instance.  We were initially hesitant to use IP addresses because we were not sure if they would change when we stop and restart AWS, but we learned that the private IP address never changes from [this source](https://repost.aws/questions/QUWvNXU2CpS6q88c8H2SiYAA/private-ip-address-change-effect-s).  
+
+Below is a screenshot of our bucket policy for our Clinical Services bucket before editing.
+
+<img width="300" alt="Screenshot 2024-08-25 at 10 38 49 PM" src="https://github.com/user-attachments/assets/f5ff0d55-f3fe-44de-884c-66f816e22ec1">
+
+Next, we edited the statement and added the `aws:Ec2InstanceSourcePrivateIPv4` condition, changing our bucket policy to the following:
+
+<img width="300" alt="Screenshot 2024-08-25 at 10 39 24 PM" src="https://github.com/user-attachments/assets/a43ee5a4-6305-4401-b338-26fb75e59cd0">
+
+We also edited “Principle” such that there is only access to the appropriate instance with the proper IAM role.
+
+<img width="300" alt="Screenshot 2024-08-25 at 10 39 50 PM" src="https://github.com/user-attachments/assets/1f66741d-32d3-41af-9faa-6776fc1227dc">
+
+After we edited our bucket policy, we tested it out by trying to curl into our S3 bucket, like we did at the end of Milestone 3.  However, this was unsuccessful, and access was denied, so we began to troubleshoot.
+
+An issue we ran into from research was the private IP addresses of our instances; because our instances reside in private subnets, they only have private IP addresses, limiting our ability to grant access.  We thought we may be able to directly edit bucket policies and provide the private IP addresses, but upon further reading from various sources including [this AWS link](https://repost.aws/knowledge-center/block-s3-traffic-vpc-ip), we realized we would have to incorporate more IAM roles.
+
+#### Editing IAM roles
+
+Below is our previous IAM role created during Milestone 3:
+
+<img width="300" alt="Screenshot 2024-08-25 at 10 40 26 PM" src="https://github.com/user-attachments/assets/a9f30142-7226-4570-874e-79d429c300da">
+
+We decided to look into the IAM permission policies.  We initially had the IAM role at AdministratorAccess but decided to see what would happen with AmazonS3FullAccess.
+
+<img width="400" alt="Screenshot 2024-08-25 at 10 40 54 PM" src="https://github.com/user-attachments/assets/f8a41bae-fe40-4075-b890-9574ec0e7c23">
+
+#### Trying again with multiple conditions
+
+We still weren’t sure if we would be able to do this exclusively within our bucket policy, but after emailing our professor, we decided to try with multiple conditions based on formatting from [this source](https://stackoverflow.com/questions/76730095/how-to-limit-access-to-s3-via-interface-type-vpc-endpoints), combining `aws:VpcSourceIp` condition with the `aws:SourceVPC` condition.  However, we were still running into issues, this time with syntax errors on AWS saying that this was a private IP address.
+
+<img width="300" alt="Screenshot 2024-08-25 at 10 41 40 PM" src="https://github.com/user-attachments/assets/400689c7-92f6-4153-86f2-89300d4a618f">
+
+So we began looking more into VPC endpoints.  From the start, it looked promising from [this source](https://vmc.techzone.vmware.com/resource/designlet-accessing-amazon-s3-private-ip-connected-vpc#summary-and-considerations) specifically referencing VPC subnets and private IP addresses.
+
+However, before looking into this, we decided to look into removing our bucket policy and assigning an IAM role instead, referring to [this source](https://stackoverflow.com/questions/46723020/restrict-access-to-s3-bucket-only-to-specific-ec2-instances).
+
+#### IAM Roles
+
+Using the link above to reference formatting, we updated our IAM role accordingly.  However, we still faced several syntax issues we weren’t able to resolve, so we resorted to looking at VPC endpoints.
+
+#### VPC endpoints
+
+First, we created our VPC endpoint by selecting AWS services and S3 as our service.  We then selected our SecureCare VPC and the Clinical Services subnet within it.
+
+<img width="400" alt="Screenshot 2024-08-25 at 10 42 36 PM" src="https://github.com/user-attachments/assets/1e41c415-f12f-4ca4-b3e3-f45a8137b3cd">
+
+Next, we selected the default security group to ensure our security group rules would not interfere; our thought process is that we are already enhancing security and limiting access by restricting this endpoint to a specific subnet.
+
+After creating our endpoint, we went to edit our bucket policy following the format in the article.
+
+<img width="300" alt="Screenshot 2024-08-25 at 10 42 59 PM" src="https://github.com/user-attachments/assets/a280e147-61ff-4253-88bf-b811e02767ee">
+
+After editing the bucket policy, we sshed into our instance and tried to access the bucket, but it was forbidden :(
+
+<img width="400" alt="Screenshot 2024-08-25 at 10 43 39 PM" src="https://github.com/user-attachments/assets/9fb4be80-d544-48e6-b31f-b5f41c1db36a">
+
+(we are still trying to figure out what to do next to enhance this security control)
+(purpose of this security control is to enhance security for data at rest, other possible solutions with what we know from class?)
+
 
 ### SSE-KMS bucket encryption
+(used to encrypt bucket content, applicable to scenarios when departments are sending each other information, enhancing security for data in transit)
 
 
 # Task 2: Project Site Finalization
+## almost done
