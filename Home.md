@@ -5,7 +5,7 @@ This project was completed as part of the COSC55: Security and Privacy course in
 ## Key features
 SecureCare Clinic resides in a VPC, where departments are private EC2 RedHat instances inside private subnets.  Using security group rules, these instances can only be accessed from our jump box instance in a public VPC subnet.  Editing bucket policies, IAM roles, and VPC endpoints, S3 buckets can only be accessed by certain departments (i.e. patient information can only be accessed by clinical services and pharmacy management, simplified for the scope of our project).  Additionally, SSE-KMS was used to enhance security surrounding bucket information and ensure that only the appropriate departments can access the information needed to carry out processes.
 
-Please see the navigation menu on the right to view our work from each milestone and any references.
+Please see the navigation menu on the right to view our work from each milestone and any references.  Thanks for checking it out! :)
 
 
 -Arshi Nagra and Emma Yu
