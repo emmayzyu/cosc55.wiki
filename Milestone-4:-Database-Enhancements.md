@@ -104,8 +104,8 @@ After editing the bucket policy, we sshed into our instance and tried to access 
 
 <img width="400" alt="Screenshot 2024-08-25 at 10 43 39 PM" src="https://github.com/user-attachments/assets/9fb4be80-d544-48e6-b31f-b5f41c1db36a">
 
-#(we are still trying to figure out what to do next to enhance this security control)
-#(purpose of this security control is to enhance security for data at rest, other possible solutions with what we know from class?)
+# (we are still trying to figure out what to do next to enhance this security control)
+# (purpose of this security control is to enhance security for data at rest, other possible solutions with what we know from class?)
 
 
 ### SSE-KMS bucket encryption
