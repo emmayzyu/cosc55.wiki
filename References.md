@@ -19,3 +19,4 @@
 * [Limiting access using bucket policies and IP addresses](https://repost.aws/knowledge-center/block-s3-traffic-vpc-ip) - used to look into how we could potentially use private IP addresses and bucket policies to give limited access to our S3 buckets
 * [How to limit access to S3 via interface-type VPC endpoints](https://stackoverflow.com/questions/76730095/how-to-limit-access-to-s3-via-interface-type-vpc-endpoints) - troubleshooting to limiting access with S3 buckets
 * [Accessing Amazon S3 by Private IP with the Connected VPC](https://vmc.techzone.vmware.com/resource/designlet-accessing-amazon-s3-private-ip-connected-vpc#summary-and-considerations) - looking into incorporating VPC endpoints
+* [Encrypting and decrypting data keys](https://docs.aws.amazon.com/kms/latest/developerguide/programming-encryption.html) - used to implement KMS
