@@ -2,7 +2,7 @@ In this project, we created and deployed an environment for SecureCare Clinic. T
 
 There are several steps that could be taken to push this project further.  For example, we could incorporate what we learned about webshells so that we could view our environment from a browser, with the potential to add complexities like authentication.  Additionally, we could enhance security with files by providing read-only access to other departments to ensure data integrity (which would also allow for our environment to fully encapsulate the CIA triad of confidentiality, integrity, and accessibility).  Furthermore, we could fully establish our environment by filling in and adding more data to all respective departments, beyond the foundational aspects that we demonstrated in the scope of this project (for example, we only tested with .txt file type for the scope of this project, but our environment should be able to handle other file types).
 
-<img width="400" alt="Screenshot 2024-08-26 at 7 09 45 PM" src="https://github.com/user-attachments/assets/9369acbb-2cc2-419e-9283-eb06f7b1a515">
-
 Thank you for checking out our project! :)
 -Arshi and Emma
+
+<img width="400" alt="Screenshot 2024-08-26 at 7 09 45 PM" src="https://github.com/user-attachments/assets/9369acbb-2cc2-419e-9283-eb06f7b1a515">
