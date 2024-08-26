@@ -17,3 +17,5 @@
 * [Editing Bucket Policies](https://docs.aws.amazon.com/AmazonS3/latest/userguide/S3OutpostsBucketPolicyEdit.html) - used to look into how we can utilize bucket policies to restrict S3 bucket access per instance (applicable to our second implemented security control)
 * [Private IP Addresses](https://repost.aws/questions/QUWvNXU2CpS6q88c8H2SiYAA/private-ip-address-change-effect-s) - used to confirm that private IP addresses do not change
 * [Limiting access using bucket policies and IP addresses](https://repost.aws/knowledge-center/block-s3-traffic-vpc-ip) - used to look into how we could potentially use private IP addresses and bucket policies to give limited access to our S3 buckets
+* [How to limit access to S3 via interface-type VPC endpoints](https://stackoverflow.com/questions/76730095/how-to-limit-access-to-s3-via-interface-type-vpc-endpoints) - troubleshooting to limiting access with S3 buckets
+* [Accessing Amazon S3 by Private IP with the Connected VPC](https://vmc.techzone.vmware.com/resource/designlet-accessing-amazon-s3-private-ip-connected-vpc#summary-and-considerations) - looking into incorporating VPC endpoints
