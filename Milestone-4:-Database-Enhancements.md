@@ -157,4 +157,4 @@ When trying to view the text using `vi [link to file]`, we got the following mes
 
 <img width="400" alt="Screenshot 2024-08-26 at 7 00 14 PM" src="https://github.com/user-attachments/assets/2895d2f2-10f8-4de6-bef1-d2067a7f8a47">
 
-Thus, we have incorporated our three security controls, utilizing security groups, bucket policies, IAM roles, and VPC endpoints, into our environment.
+Thus, we have incorporated our three security controls into our environment, utilizing security groups, bucket policies, IAM roles, and VPC endpoints. :)
