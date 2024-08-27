@@ -106,7 +106,7 @@ After editing the bucket policy, we sshed into our instance and tried to access 
 
 We were really stuck trying to figure out how to enhance this security control, as we were facing issues from each of our approaches.  After troubleshooting for a considerable amount of time, we reached out to the professor again.  We understood that the purpose of this security control was to enhance security for data at rest, and we were brainstorming if there were other possible solutions.
 
-Before trying something completely different and potentially messing up, we started a new day by reviewing what we had made the previous day..  After looking through several AWS consoles, we found another VPC endpoint that had already been created a couple of weeks ago.  This VPCE was already connected to our subnets, so we used that VPCE ID instead in our bucket policy, as detailed in our screenshots below.
+Before trying something completely different and potentially messing up, we started a new day by reviewing what we had made the previous day.  After looking through several AWS consoles, we found another VPC endpoint that had already been created a couple of weeks ago.  This VPCE was already connected to our subnets, so we used that VPCE ID instead in our bucket policy, as detailed in our screenshots below.
 
 Throughout this process, we have been utilizing our AWS route map to see the connections and interactions in our environment, as seen below.
 
